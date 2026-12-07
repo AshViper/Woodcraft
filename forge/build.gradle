@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+}
+
+group = 'dev.woodcraft'
+version = '1.0.0'
+base { archivesName = 'woodcraft-forge' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        client {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'debug'
+            mods { woodcraft { source sourceSets.main } }
+        }
+        server {
+            workingDirectory project.file('run-server')
+            mods { woodcraft { source sourceSets.main } }
+        }
+    }
+}
+
+sourceSets.main.resources { srcDir '../shared' }
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.29'
+}
+
+jar.finalizedBy('reobfJar')

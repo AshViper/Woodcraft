@@ -1,0 +1,23 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+group = 'dev.woodcraft'
+version = '1.0.0'
+base { archivesName = 'woodcraft-neoforge' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = '21.1.268'
+    runs {
+        client { client() }
+        server { server() }
+    }
+    mods {
+        woodcraft { sourceSet sourceSets.main }
+    }
+}
+
+sourceSets.main.resources { srcDir '../shared' }
